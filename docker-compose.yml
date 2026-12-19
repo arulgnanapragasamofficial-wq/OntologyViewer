@@ -1,0 +1,24 @@
+services:
+  db:
+    image: apache/age
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: attendance
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./database/setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+    restart: unless-stopped
+
+  web:
+    build: .
+    environment:
+      ConnectionStrings__Attendance: "Host=db;Port=5432;Database=attendance;Username=postgres;Password=${DB_PASSWORD:-postgres}"
+    ports:
+      - "80:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  pgdata:
