@@ -7,7 +7,7 @@ services:
       POSTGRES_DB: attendance
     volumes:
       - pgdata:/var/lib/postgresql
-      - ./database/setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
+      - ./DataBase/setup.sql:/docker-entrypoint-initdb.d/setup.sql:ro
     restart: unless-stopped
 
   web:
