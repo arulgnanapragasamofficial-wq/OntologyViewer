@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Attendance ontology";
+}
+
+<div class="app">
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+        <div class="brand">
+            <svg viewBox="0 0 40 40" class="logo" aria-hidden="true">
+                <line x1="10" y1="12" x2="30" y2="10" />
+                <line x1="10" y1="12" x2="18" y2="30" />
+                <line x1="30" y1="10" x2="18" y2="30" />
+                <circle cx="10" cy="12" r="5" class="c1" />
+                <circle cx="30" cy="10" r="5" class="c2" />
+                <circle cx="18" cy="30" r="6" class="c3" />
+            </svg>
+            <div>
+                <b>Ontology Studio</b>
+                <span>PostgreSQL · Apache AGE · Cytoscape.js</span>
+            </div>
+        </div>
+
+        <div class="onto">
+            <span class="onto-name" id="ontoName">Loading…</span>
+            <span class="onto-desc" id="ontoDesc"></span>
+        </div>
+
+        <div class="stats" id="stats" aria-live="polite"></div>
+    </header>
+
+    <!-- ===== Left: entities, relations, rules ===== -->
+    <aside class="side">
+        <div class="tabs" role="tablist" id="sideTabs">
+            <button type="button" role="tab" data-tab="entities" aria-selected="true">Entities</button>
+            <button type="button" role="tab" data-tab="relations" aria-selected="false">Relations</button>
+            <button type="button" role="tab" data-tab="rules" aria-selected="false">Rules</button>
+        </div>
+        <div class="search">
+            <input id="search" type="search" placeholder="Search entities, properties, rules…" autocomplete="off" />
+        </div>
+        <div class="list" id="list"></div>
+    </aside>
+
+    <!-- ===== Centre: the graph ===== -->
+    <main class="stage">
+        <div class="toolbar">
+            <div class="seg" id="layouts" role="group" aria-label="Graph layout">
+                <button type="button" data-layout="cose" aria-pressed="true">Organic</button>
+                <button type="button" data-layout="breadthfirst" aria-pressed="false">Hierarchy</button>
+                <button type="button" data-layout="circle" aria-pressed="false">Circle</button>
+                <button type="button" data-layout="concentric" aria-pressed="false">Rings</button>
+            </div>
+            <label class="toggle"><input type="checkbox" id="tProps" /><span></span>Properties</label>
+            <label class="toggle"><input type="checkbox" id="tRules" /><span></span>Rules</label>
+            <div class="grow"></div>
+            <button type="button" class="btn" id="fit">Fit</button>
+            <button type="button" class="btn primary" id="tour">▶ Tour</button>
+        </div>
+
+        <div id="cy" aria-label="Ontology graph"></div>
+
+        <div class="legend">
+            <span><i class="lg-entity"></i>Entity</span>
+            <span><i class="lg-rel"></i>Relation</span>
+            <span><i class="lg-prop"></i>Property</span>
+            <span><i class="lg-rule"></i>Rule</span>
+        </div>
+        <div class="status" id="status">Connecting to PostgreSQL…</div>
+    </main>
+
+    <!-- ===== Right: details, Cypher, storage ===== -->
+    <aside class="detail">
+        <div class="tabs" role="tablist" id="paneTabs">
+            <button type="button" role="tab" data-pane="details" aria-selected="true">Details</button>
+            <button type="button" role="tab" data-pane="cypher" aria-selected="false">Cypher</button>
+            <button type="button" role="tab" data-pane="storage" aria-selected="false">Storage</button>
+        </div>
+        <div class="pane" id="pane" aria-live="polite"></div>
+    </aside>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}
